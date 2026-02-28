@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dream Travel Planner | Professional Travel Agency</title>
+    <meta name="description" content="Plan your dream vacation with Dream Travel Planner. Interactive trip planning, budget calculations, and premium holiday packages.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Preloader -->
+    <div id="loader" class="loader-wrapper">
+        <div class="loader"></div>
+        <p>Designing Your Dream Trip...</p>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-plane-departure"></i>
+                <span>Dream Travel<span>Planner</span></span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#planner">Plan Your Trip</a></li>
+                <li><a href="#destinations">Destinations</a></li>
+                <li><a href="#packages">Packages</a></li>
+                <li><a href="#budget">Budget</a></li>
+                <li><a href="#tips">Travel Tips</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-cta">
+                <a href="#planner" class="btn btn-primary">Start Planning</a>
+            </div>
+            <div class="menu-toggle" id="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-bg" style="background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('hero_travel_bg.png');"></div>
+        <div class="container hero-content fade-in">
+            <h1 class="hero-title">Your Journey, <br>Our Inspiration.</h1>
+            <p class="hero-subtitle">Experience the world's most breathtaking destinations with our personalized, premium travel planning services.</p>
+            <div class="hero-btns">
+                <a href="#planner" class="btn btn-primary btn-lg">Plan Your Trip <i class="fas fa-arrow-right"></i></a>
+                <a href="#destinations" class="btn btn-outline btn-lg">Explore Destinations</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-num">150+</span>
+                    <span class="stat-label">Destinations</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-num">15k+</span>
+                    <span class="stat-label">Happy Travelers</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-num">99%</span>
+                    <span class="stat-label">Satisfaction Rate</span>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Interactive Trip Planner -->
+    <section id="planner" class="planner-section section-padding">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="badge">Travel Smart</span>
+                <h2>Interactive Trip Planner</h2>
+                <p>Customize your next adventure in seconds. Our AI-powered planner finds the perfect spot for you.</p>
+            </div>
+
+            <div class="planner-card glassmorphism reveal">
+                <form id="trip-planner-form" class="planner-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="budget"><i class="fas fa-wallet"></i> Total Budget (USD)</label>
+                            <input type="number" id="budget-input" placeholder="e.g. 3000" required min="500">
+                        </div>
+                        <div class="form-group">
+                            <label for="month"><i class="fas fa-calendar-alt"></i> Travel Month</label>
+                            <select id="month-input" required>
+                                <option value="" disabled selected>Select Month</option>
+                                <option value="January">January</option>
+                                <option value="February">February</option>
+                                <option value="March">March</option>
+                                <option value="April">April</option>
+                                <option value="May">May</option>
+                                <option value="June">June</option>
+                                <option value="July">July</option>
+                                <option value="August">August</option>
+                                <option value="September">September</option>
+                                <option value="October">October</option>
+                                <option value="November">November</option>
+                                <option value="December">December</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="weather"><i class="fas fa-cloud-sun"></i> Weather Preference</label>
+                            <select id="weather-input" required>
+                                <option value="" disabled selected>Choose Weather</option>
+                                <option value="Cold">Cold & Snowy</option>
+                                <option value="Moderate">Moderate (15-25°C)</option>
+                                <option value="Hot">Hot & Sunny</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="trip-type"><i class="fas fa-map-marked-alt"></i> Trip Type</label>
+                            <select id="type-input" required>
+                                <option value="" disabled selected>Select Type</option>
+                                <option value="Adventure">Adventure</option>
+                                <option value="Luxury">Luxury</option>
+                                <option value="Relaxing">Relaxing</option>
+                                <option value="Cultural">Cultural</option>
+                                <option value="Family">Family Friendly</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="duration"><i class="fas fa-clock"></i> Duration</label>
+                            <select id="duration-input" required>
+                                <option value="" disabled selected>Select Duration</option>
+                                <option value="3">3 Days (Short Break)</option>
+                                <option value="7">7 Days (Full Week)</option>
+                                <option value="14">14 Days (Grand Tour)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-footer">
+                        <button type="submit" class="btn btn-primary btn-block">Find My Dream Destination</button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="planner-result" class="planner-result hidden">
+                <!-- Results will be injected here via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Trending Destinations -->
+    <section id="destinations" class="destinations-section section-padding bg-light">
+        <div class="container">
+            <div class="section-header">
+                <div class="header-content">
+                    <span class="badge">Explore</span>
+                    <h2>Trending Destinations</h2>
+                    <p>Handpicked places for your next unforgettable experience.</p>
+                </div>
+                <div class="slider-controls">
+                    <button class="slider-btn prev"><i class="fas fa-chevron-left"></i></button>
+                    <button class="slider-btn next"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+
+            <div class="destinations-grid grid-container">
+                <!-- Destination cards -->
+                <div class="destination-card reveal">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Maldives">
+                        <span class="price-tag">From $1200</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Maldives Paradise</h3>
+                        <p>Experience the crystal clear waters and luxurious overwater bungalows of the Maldives.</p>
+                        <div class="card-info">
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span>(4.9)</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-outline btn-sm">View Details</button>
+                    </div>
+                </div>
+
+                <div class="destination-card reveal">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Paris">
+                        <span class="price-tag">From $950</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Romantic Paris</h3>
+                        <p>The city of lights, love, and incredible gastronomy awaits your discovery.</p>
+                        <div class="card-info">
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span>(4.7)</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-outline btn-sm">View Details</button>
+                    </div>
+                </div>
+
+                <div class="destination-card reveal">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1524413840807-0c3cb6fa808d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Tokyo">
+                        <span class="price-tag">From $1100</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Vibrant Tokyo</h3>
+                        <p>A seamless blend of ancient tradition and futuristic technology.</p>
+                        <div class="card-info">
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span>(4.8)</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-outline btn-sm">View Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section id="packages" class="packages-section section-padding">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="badge">Value Deals</span>
+                <h2>Exclusive Travel Packages</h2>
+                <p>Choose the perfect tier for your travel style and comfort.</p>
+            </div>
+
+            <div class="packages-table-wrapper reveal">
+                <table class="packages-table">
+                    <thead>
+                        <tr>
+                            <th>Features</th>
+                            <th>Basic (Silver)</th>
+                            <th class="featured">Standard (Gold)</th>
+                            <th>Premium (Platinum)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Hotel Class</td>
+                            <td>3 Star Accommodation</td>
+                            <td class="featured">4 Star Accommodation</td>
+                            <td>5 Star Luxury Resorts</td>
+                        </tr>
+                        <tr>
+                            <td>Breakfast</td>
+                            <td><i class="fas fa-check"></i></td>
+                            <td class="featured"><i class="fas fa-check"></i></td>
+                            <td><i class="fas fa-check"></i></td>
+                        </tr>
+                        <tr>
+                            <td>Airport Transfers</td>
+                            <td><i class="fas fa-times"></i></td>
+                            <td class="featured"><i class="fas fa-check"></i></td>
+                            <td><i class="fas fa-check"></i></td>
+                        </tr>
+                        <tr>
+                            <td>Local Tours</td>
+                            <td>2 Tours Included</td>
+                            <td class="featured">5 Tours Included</td>
+                            <td>Unlimited Guided Tours</td>
+                        </tr>
+                        <tr>
+                            <td>Travel Insurance</td>
+                            <td><i class="fas fa-times"></i></td>
+                            <td class="featured"><i class="fas fa-check"></i></td>
+                            <td><i class="fas fa-check"></i> (Premium)</td>
+                        </tr>
+                        <tr>
+                            <td>Visa Assistance</td>
+                            <td>Basic Support</td>
+                            <td class="featured">Full Support</td>
+                            <td>VIP Fast-Track</td>
+                        </tr>
+                        <tr class="price-row">
+                            <td>Price Range</td>
+                            <td>Starting from $500</td>
+                            <td class="featured">Starting from $1200</td>
+                            <td>Starting from $2500</td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td><a href="#contact" class="btn btn-sm btn-outline">Choose Basic</a></td>
+                            <td class="featured"><a href="#contact" class="btn btn-sm btn-primary">Choose Standard</a></td>
+                            <td><a href="#contact" class="btn btn-sm btn-outline">Choose Premium</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Budget Calculator & Currency Converter -->
+    <section id="budget" class="budget-section section-padding bg-dark text-white">
+        <div class="container grid-2">
+            <div class="budget-calc reveal">
+                <span class="badge badge-orange">Smart Planning</span>
+                <h2>Budget Calculator</h2>
+                <p>Estimate your total trip expenditure instantly.</p>
+                <div class="calc-form">
+                    <div class="form-group-white">
+                        <label>Expected Flight Cost ($)</label>
+                        <input type="number" id="calc-flight" value="500">
+                    </div>
+                    <div class="form-group-white">
+                        <label>Hotel Price per Night ($)</label>
+                        <input type="number" id="calc-hotel" value="100">
+                    </div>
+                    <div class="form-group-white">
+                        <label>No. of Nights</label>
+                        <input type="number" id="calc-nights" value="7">
+                    </div>
+                    <div class="form-group-white">
+                        <label>Daily Spending ($)</label>
+                        <input type="number" id="calc-daily" value="50">
+                    </div>
+                    <button id="calculate-total" class="btn btn-orange btn-block">Calculate Total</button>
+                    <div class="calc-result">
+                        <span>Total Estimated Cost:</span>
+                        <h3 id="total-result">$1550</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="currency-converter reveal">
+                <span class="badge badge-orange">Finance Tools</span>
+                <h2>Currency Converter</h2>
+                <p>Convert your funds to local currency (Live Estimates).</p>
+                <div class="converter-box glassmorphism">
+                    <div class="conv-group">
+                        <label>Amount (USD)</label>
+                        <input type="number" id="usd-amount" value="1000">
+                    </div>
+                    <div class="conv-group">
+                        <label>Target Currency</label>
+                        <select id="target-currency">
+                            <option value="PKR">PKR (Pakistani Rupee)</option>
+                            <option value="EUR">EUR (Euro)</option>
+                            <option value="GBP">GBP (British Pound)</option>
+                            <option value="AED">AED (UAE Dirham)</option>
+                            <option value="JPY">JPY (Japanese Yen)</option>
+                        </select>
+                    </div>
+                    <div class="conv-result">
+                        <i class="fas fa-exchange-alt"></i>
+                        <h3 id="conv-output">278,500 PKR</h3>
+                    </div>
+                </div>
+                <!-- Trip Countdown -->
+                <div class="trip-countdown">
+                    <h3>Your Next Adventure Begins In:</h3>
+                    <div id="countdown" class="countdown-timer">
+                        <div class="timer-item"><span id="days">00</span><small>Days</small></div>
+                        <div class="timer-item"><span id="hours">00</span><small>Hrs</small></div>
+                        <div class="timer-item"><span id="minutes">00</span><small>Min</small></div>
+                        <div class="timer-item"><span id="seconds">00</span><small>Sec</small></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Travel Tips -->
+    <section id="tips" class="tips-section section-padding">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="badge">Expert Advice</span>
+                <h2>Pro Travel Tips</h2>
+                <p>Insights from our seasonal travelers to make your trip better.</p>
+            </div>
+            <div class="tips-grid">
+                <div class="tip-card reveal">
+                    <i class="fas fa-passport"></i>
+                    <h4>Passport & Visas</h4>
+                    <p>Always check validity 6 months prior to travel dates.</p>
+                </div>
+                <div class="tip-card reveal">
+                    <i class="fas fa-first-aid"></i>
+                    <h4>Travel Insurance</h4>
+                    <p>Never skip insurance; it's your safety net for emergencies.</p>
+                </div>
+                <div class="tip-card reveal">
+                    <i class="fas fa-suitcase-rolling"></i>
+                    <h4>Packing Light</h4>
+                    <p>Roll your clothes and use packing cubes to maximize space.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews -->
+    <section id="reviews" class="reviews-section section-padding bg-light">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="badge">Testimonials</span>
+                <h2>What Our Travelers Say</h2>
+                <p>Real stories from people who explored the world with us.</p>
+            </div>
+            <div class="reviews-container grid-3">
+                <div class="review-card reveal">
+                    <div class="review-header">
+                        <img src="https://i.pravatar.cc/150?u=1" alt="User">
+                        <div>
+                            <h5>Ahmed Khan</h5>
+                            <div class="rating-stars">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p>"Dream Travel Planner made our honeymoon in Maldives absolutely perfect. The itinerary was seamless and the hotel choice was better than expected!"</p>
+                </div>
+                <div class="review-card reveal">
+                    <div class="review-header">
+                        <img src="https://i.pravatar.cc/150?u=2" alt="User">
+                        <div>
+                            <h5>Sarah Williams</h5>
+                            <div class="rating-stars">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p>"I love the interactive planner. It suggested Switzerland for my summer trip and it was the best recommendation I've ever received. 10/10 service!"</p>
+                </div>
+                <div class="review-card reveal">
+                    <div class="review-header">
+                        <img src="https://i.pravatar.cc/150?u=3" alt="User">
+                        <div>
+                            <h5>Zainab Ali</h5>
+                            <div class="rating-stars">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p>"Professional, responsive, and truly helpful. They handled all the visa paperwork for my family trip to Japan. Highly recommended in Pakistan!"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="faq-section section-padding">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="badge">Help Center</span>
+                <h2>Frequently Asked Questions</h2>
+                <p>Got questions? We have the answers you need.</p>
+            </div>
+            <div class="faq-accordion reveal">
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h4>How far in advance should I book?</h4>
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <div class="accordion-body">
+                        <p>We recommend booking international flights at least 3-6 months in advance for the best prices. For regional travel, 1-2 months is usually sufficient.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h4>Do you provide visa assistance?</h4>
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <div class="accordion-body">
+                        <p>Yes, we provide full visa consultation and documentation assistance for all popular destinations including Europe, Japan, USA, and GCC countries.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <h4>Can I customize the packages?</h4>
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <div class="accordion-body">
+                        <p>Absolutely! All our packages are flexible. You can upgrade hotels, add specific activities, or change the duration to suit your preferences.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section section-padding bg-light">
+        <div class="container grid-2">
+            <div class="contact-info reveal">
+                <span class="badge">Get in Touch</span>
+                <h2>Let's Plan Your Next Adventure</h2>
+                <p>Visit our office or reach out to us via phone or email. We are here to help you 24/7.</p>
+                
+                <div class="contact-details">
+                    <div class="detail-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <div>
+                            <h5>Call Us</h5>
+                            <p>+92 321 4567890</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h5>Email Us</h5>
+                            <p>info@dreamtravelpk.com</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h5>Visit Us</h5>
+                            <p>Main Shahrah-e-Faisal, Karachi, Pakistan</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="newsletter reveal">
+                    <h5>Subscribe to Newsletter</h5>
+                    <p>Get exclusive deals and travel updates.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your Email Address" required>
+                        <button type="submit" class="btn btn-primary">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="contact-form-wrapper glassmorphism reveal">
+                <h3>Booking Inquiry Form</h3>
+                <form id="booking-form" class="contact-form">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" placeholder="john@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone</label>
+                            <input type="tel" placeholder="+92 XXX XXXXXXX" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Destination Interest</label>
+                        <input type="text" placeholder="e.g. Switzerland">
+                    </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea rows="4" placeholder="How can we help you?"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Send Inquiry</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <i class="fas fa-plane-departure"></i>
+                    <span>Dream Travel<span>Planner</span></span>
+                </a>
+                <p>Your trusted partner for international travel planning. Based in the heart of Karachi, serving dreamers worldwide.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#planner">Plan Trip</a></li>
+                    <li><a href="#destinations">Destinations</a></li>
+                    <li><a href="#packages">Packages</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#contact">Contact Us</a></li>
+                    <li><a href="#tips">Travel Tips</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Contact Info</h4>
+                <p><i class="fas fa-map-marker-alt"></i> Karachi, Pakistan</p>
+                <p><i class="fas fa-phone"></i> +92 321 4567890</p>
+                <p><i class="fas fa-envelope"></i> info@dreamtravelpk.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Dream Travel Planner. All rights reserved. Designed for Excellence.</p>
+        </div>
+    </footer>
+
+    <!-- Live Chat Button -->
+    <div class="live-chat" id="live-chat">
+        <i class="fas fa-comments"></i>
+        <span>Chat with Us</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
